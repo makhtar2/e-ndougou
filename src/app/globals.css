@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   SYSTÈME DE DESIGN — E-Ndougou
+   Direction : « marché du fleuve et de la mer » — franc, tactile, lumineux.
+   Bleu océan (confiance) · Corail (appel à l'action) · Écume (fond)
+   Aplats nets, boutons « pressables », coins généreux, vagues en filigrane.
+   ═══════════════════════════════════════════════════════════ */
+@theme inline {
+  /* Polices chargées par next/font (auto-hébergées : l'app reste lisible hors-ligne) */
+  --font-display: var(--font-titre), "Trebuchet MS", system-ui, sans-serif;
+  --font-sans: var(--font-texte), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@theme {
+  /* Océan — couleur de la marque */
+  --color-ocean: #0a5c7a;
+  --color-abyss: #072e40;
+  --color-lagoon: #0e8a9c;
+  --color-lagoon-light: #5fd0d9;
+  --color-lagoon-soft: #e3f3f6;
+
+  /* Corail — actions principales, micro, alertes douces */
+  --color-coral: #ff7a45;
+  --color-coral-deep: #a63a12;
+  --color-coral-soft: #ffece3;
+
+  /* Dune & écume */
+  --color-dune: #8a6a3b;
+  --color-dune-soft: #f6efe2;
+  --color-sand: #f1e8d6;
+  --color-foam: #f5f9fa;
+
+  /* Encre (bleu nuit) */
+  --color-ink: #0d2230;
+  --color-ink-soft: #44606e;
+  --color-ink-faint: #587080;
+
+  /* Messagerie */
+  --color-wa-wall: #e4eef1;
+  --color-wa-out: #d3eff3;
+  --color-ink-muted: #44606e;
+
+  --animate-fade-in: fadeIn 0.25s ease-out both;
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+html {
+  --dock-h: 5.75rem;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--color-foam);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(255, 122, 69, 0.28);
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.animate-scaleUp { animation: scaleUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Champs de formulaire */
+.field {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.9rem;
+  background: #fff;
+  border: 2px solid rgba(13, 34, 48, 0.12);
+  border-radius: 1rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field::placeholder { color: var(--color-ink-faint); }
+.field:hover { border-color: rgba(10, 92, 122, 0.4); }
+.field:focus {
+  outline: none;
+  border-color: var(--color-ocean);
+  box-shadow: 0 0 0 4px rgba(95, 208, 217, 0.3);
+}
+.label { display: block; font-size: 0.875rem; font-weight: 700; color: var(--color-ink); margin-bottom: 0.35rem; }
+
+/* Alias historique utilisé par les modales */
+.animate-fadeIn { animation: fadeIn 0.25s ease-out both; }
+
+/* ── Accessibilité ── */
+:focus-visible {
+  outline: 2px solid var(--color-ocean);
+  outline-offset: 2px;
+  border-radius: 0.4rem;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--color-ocean);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.6rem;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Typographie d'affichage ── */
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-lagoon-soft);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ocean);
+}
+.eyebrow::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--color-coral);
+  border-radius: 999px;
+}
+
+/* ── Composants (dans @layer components pour que les utilitaires
+      Tailwind — hidden, lg:inline-flex… — gardent la priorité) ── */
+@layer components {
+/* ── Cartes : blanches, sans bordure, ombre bleutée ── */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(10, 92, 122, 0.07);
+  border-radius: 1.6rem;
+  box-shadow: 0 1px 0 rgba(7, 46, 64, 0.04), 0 8px 24px -18px rgba(7, 46, 64, 0.35);
+  transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.25s ease;
+}
+.card:active { transform: scale(0.99); }
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1px 0 rgba(7, 46, 64, 0.04), 0 22px 40px -22px rgba(7, 46, 64, 0.45);
+  }
+}
+
+/* ── Boutons « pressables » : aplat + épaisseur dessous, qui s'enfonce au toucher ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+.btn:active { transform: translateY(2px); }
+
+.btn-primary {
+  background: var(--color-ocean);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #063f55;
+}
+.btn-primary:hover { background: #0b6a8c; }
+.btn-primary:active { box-shadow: 0 2px 0 #063f55; }
+
+.btn-whatsapp {
+  background: #12895a;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #0b5e3d;
+}
+.btn-whatsapp:hover { filter: brightness(1.06); }
+.btn-whatsapp:active { box-shadow: 0 2px 0 #0b5e3d; }
+
+.btn-coral {
+  background: var(--color-coral);
+  color: #3a1405;
+  box-shadow: 0 4px 0 #c9521f;
+}
+.btn-coral:hover { background: #ff8a5a; }
+.btn-coral:active { box-shadow: 0 2px 0 #c9521f; }
+
+.btn-outline {
+  border: 2px solid rgba(10, 92, 122, 0.18);
+  color: var(--color-ocean);
+  background: #ffffff;
+  box-shadow: 0 3px 0 rgba(10, 92, 122, 0.12);
+}
+.btn-outline:hover { border-color: var(--color-ocean); background: var(--color-lagoon-soft); }
+.btn-outline:active { box-shadow: 0 1px 0 rgba(10, 92, 122, 0.12); }
+} /* fin @layer components */
+
+/* ── Motif vagues pour les fonds de section ── */
+.field-pattern, .wave-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0 8 Q12 0 24 8 T48 8' fill='none' stroke='%230a5c7a' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* ── Prose des articles de blog ── */
+.prose-agro h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+}
+.prose-agro p {
+  color: var(--color-ink-soft);
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+}
+.prose-agro ul {
+  margin: 1rem 0 1.4rem;
+  padding-left: 0.25rem;
+  display: grid;
+  gap: 0.55rem;
+}
+.prose-agro li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--color-ink-soft);
+  line-height: 1.65;
+}
+.prose-agro li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--color-coral);
+}
+.prose-agro strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* ── Carte Leaflet ── */
+.walo-pin, .walo-user { background: none; border: none; }
+.walo-user-dot { position: relative; width: 22px; height: 22px; }
+.walo-user-dot span {
+  position: absolute; inset: 3px; border-radius: 50%;
+  background: #2563eb; border: 3px solid #fff; box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6);
+  animation: userPulse 2s infinite;
+}
+@keyframes userPulse {
+  70% { box-shadow: 0 0 0 16px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+.leaflet-container { font-family: var(--font-sans); }
+.leaflet-control-zoom { border: none !important; box-shadow: 0 6px 18px -6px rgba(7, 46, 64, 0.35) !important; border-radius: 0.9rem !important; overflow: hidden; }
+.leaflet-control-zoom a { width: 2.5rem !important; height: 2.5rem !important; line-height: 2.5rem !important; color: var(--color-ocean) !important; }
+@media (max-width: 767px) { .leaflet-control-zoom { display: none; } }
+
+/* Fond de discussion type papier peint WhatsApp */
+.bg-wa-wall {
+  background-color: var(--color-wa-wall);
+  background-image: radial-gradient(rgba(10, 92, 122, 0.08) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+@keyframes chargement {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Téléphone en paysage (écran bas) : dock compact, icônes seules, pour garder de la place au contenu */
+@media (max-height: 480px) and (max-width: 1023px) {
+  html { --dock-h: 4.75rem; }
+  .dock-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dock-tab { min-height: 2.75rem; padding-block: 0.25rem; }
+  .dock-fab-wrap { margin-top: -0.75rem; padding-bottom: 0.25rem; }
+  .dock-fab { width: 3.25rem; height: 3.25rem; }
+  .hide-short { display: none !important; }
+}
+
+/* Introduction sur un téléphone en paysage : plein écran, illustration à gauche, texte à droite */
+@media (max-height: 480px) and (min-width: 560px) {
+  .onb-wrap { padding: 0 !important; display: block !important; }
+  .onb-card { max-width: none !important; height: 100% !important; border-radius: 0 !important; box-shadow: none !important; }
+  .onb-slide { flex-direction: row !important; align-items: center !important; gap: 1.75rem !important; }
+  .onb-slide > .onb-art { width: auto !important; height: 92% !important; max-height: none !important; aspect-ratio: 320 / 260; flex-shrink: 0; margin: 0 !important; }
+  .onb-slide h2 { font-size: 1.6rem !important; }
+  .onb-langues { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .onb-langues > * { margin: 0 !important; }
+}
+
+/* ── Impression (reçus) ── */
+@media print {
+  header.sticky, footer.bg-abyss, nav.fixed, nav[aria-label="Navigation secondaire"], .no-print, .skip-link { display: none !important; }
+  body { background: #fff !important; padding: 0 !important; }
+  main { padding: 0 !important; }
+}
+
+/* ── Comportement d'application native ── */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+/* Les contrôles de l'interface ne se sélectionnent pas ; le contenu (descriptions, messages) reste sélectionnable */
+button, nav, .btn, [role="tab"], [role="radio"], summary { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img, svg { -webkit-user-drag: none; user-drag: none; }
+a, button { -webkit-touch-callout: none; }
+/* Le dock se range quand le clavier est ouvert */
+.dock-masque { transform: translateY(120%); }
+
+/* Entrée de page : opacité seule et SANS fill-mode « forwards ». Une animation qui reste appliquée après sa fin crée un
+   contexte d'empilement : les feuilles et le chat (z-index élevé) passeraient sous le dock, ou s'afficheraient en bas de page. */
+@keyframes apparition { from { opacity: 0; } to { opacity: 1; } }
+.entree-page { animation: apparition 0.22s ease-out backwards; }
+
+/* Texte plus grand (réglage de confort dans l'espace vendeur) */
+html[data-texte='grand'] { font-size: 120%; }
+
+/* ── Aplats de la marque (E-Ndougou : couleurs franches, pas de dégradé vert/jaune) ── */
+.bg-abyss { background-image: radial-gradient(120% 90% at 100% 0%, #0b5573 0%, #072e40 60%); }
+.bg-brand { background-color: var(--color-ocean); }
+.text-brand { color: var(--color-ocean); }
+
+/* Vague décorative en bas d'un bandeau sombre */
+.vague-bas { position: relative; }
+.vague-bas::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 28px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath d='M0 14 C60 0 120 28 200 14 S340 0 400 12 V28 H0Z' fill='%23f5f9fa'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* Sur grand écran le bandeau est une carte arrondie : pas de vague */
+@media (min-width: 1024px) { .vague-bas::after { display: none; } }
+
+body { background-color: var(--color-foam); }

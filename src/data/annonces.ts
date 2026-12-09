@@ -1,0 +1,342 @@
+export interface Annonce {
+  id: string;
+  isOffline?: boolean;
+  /** Identifiant du profil vendeur dans la chaîne (renseigné pour les lots publiés dans l'app). */
+  vendeurId?: string;
+  titre: string;
+  categorie: 'CÉRÉALES' | 'LÉGUMES' | 'FRUITS' | 'TRANSFORMÉS' | 'POISSONS';
+  typeAnnonce: 'À VENDRE' | 'RECHERCHE';
+  negociable: boolean;
+  description: string;
+  produitDetail: string;
+  quantite: string;
+  moq?: string; // Commande minimale (style Alibaba / WhatsApp)
+  prix: number;
+  unitePrix: string; // "FCFA / kg", "FCFA / sac", "FCFA / carton", "FCFA / Tonne"
+  region: string;
+  commune: string;
+  dateDispo: string;
+  datePublication: string;
+  imageUrl: string;
+  paiement?: {
+    wave: boolean;
+    orangeMoney: boolean;
+    sequestre: boolean;
+  };
+  joursStockes?: number;
+  dateRecolte?: string;
+  conditionStockage?: string;
+  vendeur: {
+    nom: string;
+    entreprise?: string;
+    initiales: string;
+    role: string;
+    telephone: string;
+    whatsapp: string;
+    verifie?: boolean;
+  };
+}
+
+export const ANNONCES_INITIALES: Annonce[] = [
+  // ─── 1. TRANSFORMATEURS (Produits finis, conditionnés, semi-gros) ───
+  {
+    id: 'ann-trans-1',
+    titre: 'Mangues Kent bien mûres de la Vallée',
+    categorie: 'TRANSFORMÉS',
+    typeAnnonce: 'À VENDRE',
+    negociable: true,
+    description: "Mangues Kent sucrées et charnues, idéales pour le marché local ou l'exportation. Cueillies à maturité optimale.",
+    produitDetail: 'Mangues Kent fraîches',
+    quantite: '40 Tonnes',
+    moq: '5 sacs de 50 kg',
+    prix: 18500,
+    unitePrix: 'FCFA / sac 50kg',
+    region: 'Saint-Louis',
+    commune: 'Ross-Béthio',
+    dateDispo: 'Disponible immédiatement au dépôt',
+    datePublication: 'Aujourd’hui',
+    imageUrl: '/produits/mangue.jpg',
+    vendeur: {
+      nom: 'Sina Diagne',
+      entreprise: 'Rizerie Moderne du Walo',
+      initiales: 'SD',
+      role: 'Vendeur',
+      telephone: '776126019',
+      whatsapp: '221776126019',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-trans-2',
+    titre: 'Tomates fraîches de plein champ (Roma)',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: true,
+    description: 'Tomates fermes cueillies du matin. Idéal pour le marché, restaurants ou demi-grossistes.',
+    produitDetail: 'Tomate Roma fraîche',
+    quantite: '1 200 Cartons',
+    moq: '5 cartons (120 boîtes)',
+    prix: 14000,
+    unitePrix: 'FCFA / carton (24x400g)',
+    region: 'Saint-Louis',
+    commune: 'Dagana',
+    dateDispo: 'Stock disponible en usine',
+    datePublication: 'Aujourd’hui',
+    imageUrl: '/produits/tomates.jpg',
+    vendeur: {
+      nom: 'Moustapha Fall',
+      entreprise: 'Agro-Industrie Vallée Nord',
+      initiales: 'MF',
+      role: 'Vendeur',
+      telephone: '775204488',
+      whatsapp: '221775204488',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-trans-3',
+    titre: 'Carottes croquantes de Dagana',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: false,
+    description: 'Carottes fraîches, bien droites et lavées. Qualité extra, idéales pour tous vos plats.',
+    produitDetail: 'Carottes fraîches extra',
+    quantite: '15 Tonnes',
+    moq: '10 sacs de 5 kg',
+    prix: 3200,
+    unitePrix: 'FCFA / sac 5kg',
+    region: 'Saint-Louis',
+    commune: 'Diama',
+    dateDispo: 'En stock continu',
+    datePublication: 'Hier',
+    imageUrl: '/produits/carottes.jpg',
+    vendeur: {
+      nom: 'Fatou Kiné Sarr',
+      entreprise: 'Minoterie Terroir Walo',
+      initiales: 'FS',
+      role: 'Vendeur',
+      telephone: '776891234',
+      whatsapp: '221776891234',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-trans-4',
+    titre: 'Aubergines violettes de Podor',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: true,
+    description: 'Aubergines locales très tendres et charnues, fraîchement récoltées sans traitement chimique.',
+    produitDetail: 'Aubergines violettes',
+    quantite: '25 Tonnes',
+    moq: '10 sacs filet de 25 kg',
+    prix: 13500,
+    unitePrix: 'FCFA / sac 25kg',
+    region: 'Saint-Louis',
+    commune: 'Podor',
+    dateDispo: 'Prêt pour enlèvement',
+    datePublication: '02 Octobre 2026',
+    imageUrl: '/produits/aubergine.jpg',
+    vendeur: {
+      nom: 'Abdoulaye Ly',
+      entreprise: 'Station Conditionnement Ndioum',
+      initiales: 'AL',
+      role: 'Vendeur',
+      telephone: '773114590',
+      whatsapp: '221773114590',
+      verifie: true,
+    },
+  },
+
+  // ─── 2. PRODUCTEURS (Récoltes brutes direct champ) ───
+  {
+    id: 'ann-prod-1',
+    titre: 'Aubergines violettes de Podor',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: true,
+    description: 'Aubergines locales très tendres et charnues, fraîchement récoltées sans traitement chimique.',
+    produitDetail: 'Aubergines violettes',
+    quantite: '15 Tonnes',
+    moq: '1 sac de 25 kg',
+    prix: 10500,
+    unitePrix: 'FCFA / sac 25kg',
+    region: 'Saint-Louis',
+    commune: 'Podor',
+    dateDispo: 'Disponible immédiatement',
+    datePublication: '01 Octobre 2026',
+    imageUrl: '/produits/aubergine.jpg',
+    vendeur: {
+      nom: 'Samba Diallo',
+      entreprise: 'Champ Familial Ndioum',
+      initiales: 'SD',
+      role: 'Vendeur',
+      telephone: '775432198',
+      whatsapp: '221775432198',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-prod-2',
+    titre: 'Mangues Kent bien mûres de la Vallée',
+    categorie: 'FRUITS',
+    typeAnnonce: 'À VENDRE',
+    negociable: true,
+    description: "Mangues Kent sucrées et charnues, idéales pour le marché local ou l'exportation. Cueillies à maturité optimale.",
+    produitDetail: 'Mangues Kent fraîches',
+    quantite: '60 Tonnes',
+    moq: '1 Tonne (20 sacs)',
+    prix: 195,
+    unitePrix: 'FCFA / kg (paddy brut)',
+    region: 'Saint-Louis',
+    commune: 'Ross-Béthio',
+    dateDispo: 'Au bord de la parcelle SAED',
+    datePublication: '02 Octobre 2026',
+    imageUrl: '/produits/mangue.jpg',
+    vendeur: {
+      nom: 'Mamadou Ba',
+      entreprise: 'Union des Riziculteurs de Ross',
+      initiales: 'MB',
+      role: 'Vendeur',
+      telephone: '776126019',
+      whatsapp: '221776126019',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-prod-3',
+    titre: 'Tomates fraîches de plein champ (Roma)',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: false,
+    description: 'Tomates fermes cueillies du matin. Idéal pour le marché, restaurants ou demi-grossistes.',
+    produitDetail: 'Tomate Roma fraîche',
+    quantite: '1 500 kg',
+    moq: '2 cagettes (50 kg)',
+    prix: 350,
+    unitePrix: 'FCFA / kg',
+    region: 'Saint-Louis',
+    commune: 'Dagana',
+    dateDispo: 'Cueillette quotidienne',
+    datePublication: 'Ce matin',
+    imageUrl: '/produits/tomates.jpg',
+    vendeur: {
+      nom: 'Awa Ndiaye',
+      entreprise: 'GIE Maraîcher Bokk Kheweul',
+      initiales: 'AN',
+      role: 'Vendeur',
+      telephone: '774128956',
+      whatsapp: '221774128956',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-prod-4',
+    titre: 'Aubergines violettes de Podor',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: true,
+    description: 'Aubergines locales très tendres et charnues, fraîchement récoltées sans traitement chimique.',
+    produitDetail: 'Aubergines violettes',
+    quantite: '8 Tonnes',
+    moq: '1 sac de 50 kg',
+    prix: 280,
+    unitePrix: 'FCFA / kg',
+    region: 'Saint-Louis',
+    commune: 'Rao / Gandiol',
+    dateDispo: 'Disponible immédiatement',
+    datePublication: '30 Septembre 2026',
+    imageUrl: '/produits/aubergine.jpg',
+    vendeur: {
+      nom: 'Babacar Fall',
+      entreprise: 'Terroir Gandiol Primeurs',
+      initiales: 'BF',
+      role: 'Vendeur',
+      telephone: '776543210',
+      whatsapp: '221776543210',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-prod-5',
+    titre: 'Tomates fraîches de plein champ (Roma)',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: true,
+    description: 'Tomates fermes cueillies du matin. Idéal pour le marché, restaurants ou demi-grossistes.',
+    produitDetail: 'Tomate Roma fraîche',
+    quantite: '400 kg',
+    moq: '1 filet de 10 kg',
+    prix: 750,
+    unitePrix: 'FCFA / kg',
+    region: 'Saint-Louis',
+    commune: 'Diama',
+    dateDispo: 'Cueillette ce matin',
+    datePublication: '01 Octobre 2026',
+    imageUrl: '/produits/tomates.jpg',
+    vendeur: {
+      nom: 'Papa Ibrahima Ndiaye',
+      entreprise: 'Maraîchage du Delta',
+      initiales: 'PI',
+      role: 'Vendeur',
+      telephone: '773569812',
+      whatsapp: '221773569812',
+      verifie: true,
+    },
+  },
+  {
+    id: 'ann-prod-6',
+    titre: 'Aubergines violettes de Podor',
+    categorie: 'LÉGUMES',
+    typeAnnonce: 'À VENDRE',
+    negociable: false,
+    description: 'Aubergines locales très tendres et charnues, fraîchement récoltées sans traitement chimique.',
+    produitDetail: 'Aubergines violettes',
+    quantite: '250 kg',
+    moq: '20 kg',
+    prix: 1200,
+    unitePrix: 'FCFA / kg',
+    region: 'Saint-Louis',
+    commune: 'Saint-Louis (Sor)',
+    dateDispo: 'Disponible au marché Sor',
+    datePublication: 'Ce matin',
+    imageUrl: '/produits/aubergine.jpg',
+    vendeur: {
+      nom: 'Amadou Diop',
+      entreprise: 'Maraîcher Île & Sor',
+      initiales: 'AD',
+      role: 'Vendeur',
+      telephone: '778901234',
+      whatsapp: '221778901234',
+      verifie: true,
+    },
+  },
+
+  {
+    id: 'ann-prod-7',
+    titre: 'Citrons jaunes bien juteux',
+    categorie: 'FRUITS',
+    typeAnnonce: 'À VENDRE',
+    negociable: false,
+    description: 'Citrons fraîchement cueillis, très juteux et parfumés. Parfaits pour jus, cuisine ou transformation.',
+    produitDetail: 'Citrons frais',
+    quantite: '1 200 kg',
+    moq: '50 kg',
+    prix: 750,
+    unitePrix: 'FCFA / kg',
+    region: 'Saint-Louis',
+    commune: 'Saint-Louis (Sor)',
+    dateDispo: 'Disponible immédiatement',
+    datePublication: 'Aujourd’hui',
+    imageUrl: '/produits/citrons.png',
+    vendeur: {
+      nom: 'Pape Ndiaye',
+      entreprise: 'Épicerie Keur Ndar',
+      initiales: 'PN',
+      role: 'Vendeur',
+      telephone: '774417722',
+      whatsapp: '221774417722',
+      verifie: true,
+    },
+  },
+];

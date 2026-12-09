@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>E-Ndougou · Hors ligne</title>
+  <meta name="theme-color" content="#fbfaf5">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --forest: #1d5b34; --deep: #123c22; --paper: #fbfaf5; --ink: #20261e; --soft: #55604f; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--paper); color: var(--ink);
+      min-height: 100dvh; display: flex; flex-direction: column; justify-content: center;
+      padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+      background-image: repeating-linear-gradient(-45deg, rgba(29,91,52,.045) 0 1px, transparent 1px 14px);
+    }
+    main { max-width: 26rem; width: 100%; margin: 0 auto; }
+    .pin { width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: var(--forest); display: grid; place-items: center; margin-bottom: 1.5rem; }
+    .pin svg { width: 1.8rem; height: 1.8rem; fill: #fff; }
+    h1 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; margin-bottom: .75rem; }
+    p { color: var(--soft); line-height: 1.6; margin-bottom: 1.75rem; }
+    ul { list-style: none; display: grid; gap: .6rem; margin-bottom: 1.5rem; }
+    a, button {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3.25rem; padding: 0 1.1rem;
+      border-radius: 999px; border: 1.5px solid rgba(29,91,52,.3); background: #fff; color: var(--forest);
+      font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; width: 100%;
+    }
+    a.primary, button.primary { background: var(--forest); color: #fff; border-color: var(--forest); }
+    a:active, button:active { transform: scale(.98); }
+    small { display: block; color: var(--soft); font-size: .85rem; }
+    small a { display: inline; min-height: 0; padding: 0; border: 0; background: none; width: auto; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4l2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg></div>
+    <h1>Pas de réseau ici</h1>
+    <p>Ce que vous avez déjà ouvert reste disponible sur votre téléphone. Vos commandes et messages partiront dès que le réseau revient.</p>
+    <ul>
+      <li><a class="primary" href="/marche">Le marché <span aria-hidden="true">→</span></a></li>
+      <li><a href="/espace">Mon espace <span aria-hidden="true">→</span></a></li>
+      <li><a href="/messages">Mes discussions <span aria-hidden="true">→</span></a></li>
+      <li><button type="button" onclick="location.reload()">Réessayer <span aria-hidden="true">↻</span></button></li>
+    </ul>
+    <small>Besoin d'un conseiller ? L'appel fonctionne sans internet : <a href="tel:+221777539044">+221 77 753 90 44</a></small>
+  </main>
+</body>
+</html>

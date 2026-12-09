@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Panier (ndougou) -->
+  <path d="M138 286 H374 L346 404 Q342 420 325 420 H187 Q170 420 166 404 Z" fill="#ffffff"/>
+  <path d="M152 334 H360 M162 376 H350" stroke="#0a5c7a" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+  <path d="M214 300 L222 408 M256 300 V410 M298 300 L290 408" stroke="#0a5c7a" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+  <rect x="118" y="258" width="276" height="40" rx="20" fill="#ffffff"/>
+  <!-- Feuille (le champ) -->
+  <path d="M146 256 C132 200 166 160 222 156 C224 212 196 248 146 256Z" fill="#7fd8a4"/>
+  <path d="M152 250 C170 220 190 196 214 170" stroke="#2f9a63" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- Poisson (la pêche) -->
+  <path d="M196 214 C232 150 316 140 360 196 L404 160 L394 210 L404 260 L360 226 C316 280 232 274 196 214Z" fill="#ff7a45"/>
+  <path d="M276 160 Q296 140 318 156" fill="#e8612c"/>
+  <circle cx="232" cy="206" r="10" fill="#072e40"/>
+  <path d="M262 186 Q252 214 262 240" stroke="#e8612c" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
