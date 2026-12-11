@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Ndougou — Présentation du Projet</title>
+  <style>
+    :root {
+      --ocean: #0a5c7a;
+      --abyss: #072e40;
+      --lagoon: #0e8a9c;
+      --lagoon-light: #5fd0d9;
+      --lagoon-soft: #e3f3f6;
+      --coral: #ff7a45;
+      --coral-deep: #a63a12;
+      --coral-soft: #ffece3;
+      --dune: #8a6a3b;
+      --dune-soft: #f6efe2;
+      --foam: #f5f9fa;
+      --ink: #0d2230;
+      --ink-soft: #44606e;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--abyss);
+      color: var(--ink);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Top bar */
+    .topbar {
+      height: 52px;
+      padding: 0 24px;
+      background: rgba(7, 46, 64, 0.96);
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 4px rgba(255, 122, 69, 0.25);
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-top {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-top:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-top.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #3a1405;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--lagoon-light), var(--coral));
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      height: 100%;
+      max-height: 680px;
+      background: var(--foam);
+      border-radius: 28px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      padding: 46px 56px;
+      position: relative;
+      overflow-y: auto;
+      animation: fadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.dark {
+      background: linear-gradient(135deg, var(--abyss) 0%, var(--ocean) 100%);
+      color: var(--white);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Typography */
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--lagoon);
+      background: var(--lagoon-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .slide.dark .eyebrow {
+      background: rgba(95, 208, 217, 0.18);
+      color: var(--lagoon-light);
+    }
+    h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .slide.dark h2 { color: var(--white); }
+    .subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.22rem);
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 780px;
+    }
+    .slide.dark .subtitle { color: rgba(255, 255, 255, 0.85); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 22px; }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1.5px solid rgba(10, 92, 122, 0.1);
+      box-shadow: 0 8px 24px rgba(7, 46, 64, 0.05);
+    }
+    .card.accent-coral {
+      background: var(--coral-soft);
+      border-color: rgba(255, 122, 69, 0.35);
+    }
+    .card.accent-lagoon {
+      background: var(--lagoon-soft);
+      border-color: rgba(14, 138, 156, 0.3);
+    }
+    .card.accent-dune {
+      background: var(--dune-soft);
+      border-color: rgba(138, 106, 59, 0.25);
+    }
+    .card.accent-dark {
+      background: var(--abyss);
+      color: var(--white);
+      border-color: transparent;
+    }
+    .card.accent-dark p { color: rgba(255, 255, 255, 0.82); }
+
+    .card-icon {
+      font-size: 30px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .card.accent-dark h3 { color: var(--white); }
+    .card p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    /* Pills / Badges */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .pill.light {
+      background: var(--white);
+      color: var(--ocean);
+      border: 1.5px solid rgba(10, 92, 122, 0.18);
+    }
+    .pill.coral {
+      background: var(--coral);
+      color: #3a1405;
+      border-color: transparent;
+    }
+
+    /* Steps */
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ocean);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-num.coral { background: var(--coral); color: #3a1405; }
+
+    /* Highlight box */
+    .highlight-banner {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: var(--abyss);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .highlight-banner strong { color: var(--lagoon-light); }
+
+    /* Big stat */
+    .big-stat {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--ocean);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .card.accent-coral .big-stat { color: var(--coral-deep); }
+
+    /* Slide footer */
+    .slide-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(13, 34, 48, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .slide.dark .slide-footer {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Speaker notes drawer */
+    .notes-drawer {
+      display: none;
+      background: #0d2230;
+      color: #e3f3f6;
+      border-top: 2px solid var(--coral);
+      padding: 14px 28px;
+      font-size: 14px;
+      line-height: 1.55;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .notes-drawer.visible { display: block; }
+    .notes-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    /* Bottom nav */
+    .bottombar {
+      height: 58px;
+      padding: 0 24px;
+      background: rgba(7, 46, 64, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+    }
+    .nav-btns { display: flex; gap: 10px; align-items: center; }
+    .btn-nav {
+      background: var(--ocean);
+      color: var(--white);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-nav:hover { background: var(--lagoon); }
+    .btn-nav:active { transform: scale(0.96); }
+    .btn-nav.primary { background: var(--coral); color: #3a1405; }
+    .btn-nav.primary:hover { background: #ff8e61; }
+    .btn-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .slide-counter {
+      font-weight: 800;
+      color: var(--white);
+      min-width: 70px;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .slide { padding: 28px 24px; }
+      .grid-3, .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+      .hint-keys { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>E-Ndougou · Présentation</span>
+    </div>
+    <div class="topbar-controls">
+      <button class="btn-top" id="btnNotes" title="Afficher / cacher vos notes (Touche N)">📝 Notes (N)</button>
+      <button class="btn-top" id="btnFullscreen" title="Plein écran (Touche F)">⛶ Plein écran (F)</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- SLIDES STAGE -->
+  <main class="stage">
+
+    <!-- SLIDE 1 : COUVERTURE -->
+    <section class="slide dark active" data-notes="Bonjour à toutes et à tous. Aujourd'hui, je vous présente E-Ndougou, le marché en ligne des produits du champ et de la pêche de Saint-Louis, de Guet Ndar et de la Vallée du Fleuve Sénégal.">
+      <div>
+        <span class="eyebrow">Saint-Louis · Guet Ndar · Vallée du Fleuve Sénégal</span>
+        <h1>E-Ndougou</h1>
+        <p class="subtitle" style="font-size: 1.45rem; font-weight: 600; color: #fff; margin-bottom: 14px;">
+          Le marché en ligne des produits du champ et de la pêche
+        </p>
+        <p class="subtitle">
+          Relier directement les agriculteurs, les pêcheurs et les mareyeurs aux acheteurs,
+          sans intermédiaire inutile, au juste prix, depuis un simple téléphone.
+        </p>
+        <div class="pills" style="margin-top: 30px;">
+          <span class="pill coral">🐟 Produits de la mer &amp; du fleuve</span>
+          <span class="pill">🌾 Produits agricoles du Walo</span>
+          <span class="pill">🎙️ Assistant vocal Français &amp; Wolof</span>
+          <span class="pill">📱 Pensé pour le téléphone</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Projet Terroir · Saint-Louis</span>
+        <span>Utilisez les flèches ← → pour naviguer</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 : LE PROBLÈME -->
+    <section class="slide" data-notes="Partons d'un constat concret sur le terrain : nos paysans et nos pêcheurs travaillent dur, mais au moment de vendre, ils perdent une grande partie de leurs revenus à cause des intermédiaires, du manque de visibilité sur les prix et des pertes de produits frais.">
+      <div>
+        <span class="eyebrow">1. Le constat sur le terrain</span>
+        <h2>Pourquoi E-Ndougou est nécessaire ?</h2>
+        <p class="subtitle">
+          À Ross-Béthio, Dagana, Podor, Saint-Louis et Guet Ndar, la qualité est là — mais la vente reste un casse-tête quotidien.
+        </p>
+        <div class="grid-3">
+          <div class="card accent-coral">
+            <span class="card-icon">💸</span>
+            <h3>Trop d'intermédiaires</h3>
+            <p>Les producteurs et pêcheurs vendent souvent à bas prix à des intermédiaires, ce qui réduit fortement leurs revenus tout en augmentant le prix final pour les familles.</p>
+          </div>
+          <div class="card accent-dune">
+            <span class="card-icon">⏳</span>
+            <h3>Pertes &amp; bradage</h3>
+            <p>Faute de contact direct et rapide avec les acheteurs de Sor ou de Dakar, des récoltes (oignons, tomates) et du poisson frais sont bradés ou perdus.</p>
+          </div>
+          <div class="card accent-lagoon">
+            <span class="card-icon">❓</span>
+            <h3>Manque de visibilité</h3>
+            <p>Difficile de connaître les vrais prix du matin, de savoir qui a du stock disponible aujourd'hui et d'être sûr de la provenance du produit.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Le problème</span>
+        <span>2 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 : LA SOLUTION -->
+    <section class="slide" data-notes="E-Ndougou répond à ces problèmes avec une plateforme simple et directe. Pas besoin d'être informaticien : en 1 minute sur téléphone, un vendeur publie son produit et un acheteur peut le commander en toute sécurité.">
+      <div>
+        <span class="eyebrow">2. Notre solution</span>
+        <h2>Un marché direct, simple et accessible à tous</h2>
+        <p class="subtitle">
+          E-Ndougou transforme le téléphone de chaque producteur, pêcheur ou coopérative en une vraie vitrine commerciale.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-icon">🤝</span>
+            <h3>Vente directe sans intermédiaire</h3>
+            <p>Le producteur ou le mareyeur fixe son prix, publie ses quantités disponibles et échange directement avec l'acheteur.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">📱</span>
+            <h3>Zéro complication technique</h3>
+            <p>Conçu pour les téléphones, utilisable à la voix (Français &amp; Wolof), et connecté à WhatsApp pour conclure facilement.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🔒</span>
+            <h3>Confiance &amp; transparence</h3>
+            <p>Chaque lot a une fiche d'origine vérifiable (QR Code), un prix clair et un paiement sécurisé jusqu'au retrait.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">📍</span>
+            <h3>Ancré dans la réalité locale</h3>
+            <p>Retrait sur place (quai de pêche, chambre froide, marché Sor, au champ), paiement Wave et Orange Money, fonctionnement même avec faible réseau.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · La solution</span>
+        <span>3 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 : LES PRODUITS (TERRE & MER) -->
+    <section class="slide" data-notes="Une grande force d'E-Ndougou est de réunir 5 familles de produits locaux, dont une place centrale pour la pêche de Guet Ndar et du fleuve Sénégal, avec un espace dédié 'Arrivage du jour' dès la page d'accueil.">
+      <div>
+        <span class="eyebrow">3. L'offre du marché</span>
+        <h2>Terre &amp; Mer : 5 familles de produits locaux</h2>
+        <p class="subtitle">
+          Tout ce qui nourrit les foyers et approvisionne les marchés, du champ jusqu'au quai de pêche.
+        </p>
+        <div class="grid-5">
+          <div class="card accent-lagoon">
+            <span class="card-icon">🐟</span>
+            <h3>Poissons</h3>
+            <p>Thiof, capitaine, dorade, sompat, yaboy, tilapia, silure, crevettes, poulpe… (kg ou caisse 25 kg)</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🧅</span>
+            <h3>Légumes</h3>
+            <p>Oignons Galmi de Podor, tomates fraîches de Dagana, légumes du Walo.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🌾</span>
+            <h3>Céréales</h3>
+            <p>Riz blanc et riz parfumé de la Vallée (Ross-Béthio, Diama), en sacs de 25 ou 50 kg.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🥭</span>
+            <h3>Fruits</h3>
+            <p>Fruits frais de saison récoltés directement chez les producteurs locaux.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🫙</span>
+            <h3>Transformés</h3>
+            <p>Produits locaux préparés par les coopératives et groupements féminins.</p>
+          </div>
+        </div>
+        <div class="highlight-banner">
+          <span>🌊 <strong>Spécial Pêche (Guet Ndar &amp; Fleuve) :</strong> section « Arrivage du jour » sur l'accueil + retrait au quai de pêche ou à la chambre froide.</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Les produits</span>
+        <span>4 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 : LES 3 PROFILS -->
+    <section class="slide" data-notes="E-Ndougou s'adresse à trois rôles très clairs : le Vendeur qui a sa propre boutique personnalisable en 1 clic, l'Acheteur qui commande facilement, et le Conseiller E-Ndougou qui accompagne et vérifie les vendeurs sur le terrain.">
+      <div>
+        <span class="eyebrow">4. Pour qui ?</span>
+        <h2>Trois profils, un seul écosystème</h2>
+        <p class="subtitle">
+          Chacun dispose d'un espace adapté à son rôle quotidien.
+        </p>
+        <div class="grid-3">
+          <div class="card accent-lagoon">
+            <span class="card-icon">🏪</span>
+            <h3>Le Vendeur</h3>
+            <p style="margin-bottom: 10px;"><em>Producteur, pêcheur, mareyeur, coopérative</em></p>
+            <p>• Boutique créée automatiquement<br>• Choix des couleurs, horaires &amp; lieux de retrait<br>• Publication d'un produit en 1 minute<br>• Affiche de boutique prête à partager sur WhatsApp</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🛍️</span>
+            <h3>L'Acheteur</h3>
+            <p style="margin-bottom: 10px;"><em>Famille, commerçant, restaurateur, hôtel</em></p>
+            <p>• Recherche par produit, prix ou commune<br>• Commande en quelques clics<br>• Paiement mobile sécurisé<br>• Reçu officiel et possibilité de noter le vendeur</p>
+          </div>
+          <div class="card accent-dark">
+            <span class="card-icon">🧑‍💼</span>
+            <h3>Le Conseiller E-Ndougou</h3>
+            <p style="margin-bottom: 10px;"><em>Accompagnement sur le terrain</em></p>
+            <p>• Aide les vendeurs à ouvrir leur boutique<br>• Vérifie les profils (badge « Vérifié »)<br>• Suit l'activité et garantit le sérieux de la plateforme</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Les utilisateurs</span>
+        <span>5 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 : PARCOURS DE COMMANDE -->
+    <section class="slide" data-notes="Voici comment se passe une vente concrètement en 4 étapes. Point important : l'argent est protégé jusqu'au retrait, et le vendeur choisit où l'acheteur vient récupérer sa commande (quai de pêche, marché Sor, chambre froide, au champ).">
+      <div>
+        <span class="eyebrow">5. Comment ça marche ?</span>
+        <h2>Une commande sécurisée en 4 étapes simples</h2>
+        <p class="subtitle">
+          Pas de livraison compliquée : l'acheteur retire sa commande au lieu choisi par le vendeur.
+        </p>
+        <div class="grid-4">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Commande &amp; Paiement</h3>
+            <p>L'acheteur choisit la quantité et paie via <strong>Wave</strong> ou <strong>Orange Money</strong>. Le montant est bloqué en sécurité.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Confirmation vendeur</h3>
+            <p>Le vendeur valide la commande : elle passe en statut <strong>« Prête au retrait »</strong> avec le lieu exact indiqué.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Retrait &amp; Reçu</h3>
+            <p>L'acheteur récupère sa marchandise (quai de Guet Ndar, marché Sor, champ…) et confirme la réception. Un <strong>reçu</strong> est généré.</p>
+          </div>
+          <div class="card accent-coral">
+            <div class="step-num coral">4</div>
+            <h3>Paiement libéré &amp; Avis</h3>
+            <p>L'argent est versé au vendeur (moins 3 % de commission) et l'acheteur laisse une <strong>note et un avis</strong>.</p>
+          </div>
+        </div>
+        <div class="highlight-banner">
+          <span>ℹ️ <strong>Note démo :</strong> dans ce prototype, les paiements Wave et Orange Money sont simulés (aucun argent réel ne circule), mais tout le mécanisme est prêt.</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Parcours d'achat</span>
+        <span>6 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 : TRAÇABILITÉ & QR CODE -->
+    <section class="slide" data-notes="La confiance est essentielle pour acheter des produits frais en ligne. Chaque lot sur E-Ndougou dispose donc d'un Passeport de lot avec un QR Code scannable qui prouve d'où vient le produit.">
+      <div>
+        <span class="eyebrow">6. Qualité &amp; Confiance</span>
+        <h2>Chaque produit a son Passeport de traçabilité</h2>
+        <p class="subtitle">
+          Savoir exactement d'où vient son riz, ses légumes ou son poisson — en un scan de QR Code.
+        </p>
+        <div class="grid-2">
+          <div class="card accent-lagoon">
+            <span class="card-icon">🏷️</span>
+            <h3>Passeport de lot unique (QR Code)</h3>
+            <p style="margin-bottom: 12px;">Chaque lot mis en vente reçoit un code unique (ex. <strong>WAL-26-0100</strong>) et un QR Code vérifiable sur téléphone.</p>
+            <p>• Nom du producteur ou du mareyeur (badge Vérifié)<br>• Commune d'origine (Guet Ndar, Podor, Ross-Béthio…)<br>• Conditions de stockage (chambre froide, hangar ventilé…)<br>• Historique complet des événements du lot</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">⭐</span>
+            <h3>Réputation &amp; Preuve d'achat</h3>
+            <p style="margin-bottom: 12px;">La transparence protège aussi bien l'acheteur que le vendeur sérieux :</p>
+            <p>• <strong>Reçu de commande</strong> officiel consultable et partageable<br>• <strong>Avis clients</strong> vérifiés après chaque retrait réussi<br>• <strong>Numéro masqué</strong> pour protéger la vie privée lors du paiement<br>• Possibilité de vérifier un lot avant même d'acheter</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Traçabilité</span>
+        <span>7 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 : WALIA ASSISTANT VOCAL -->
+    <section class="slide dark" data-notes="C'est l'une des grandes innovations d'E-Ndougou : WALIA, notre assistant vocal bilingue Français et Wolof. Même une personne qui ne sait pas lire ou écrire peut utiliser l'application simplement en parlant dans le micro.">
+      <div>
+        <span class="eyebrow">7. Innovation &amp; Inclusion</span>
+        <h2>🎙️ WALIA : l'assistant vocal en Français &amp; Wolof</h2>
+        <p class="subtitle">
+          Un gros bouton micro toujours accessible en bas de l'écran pour utiliser E-Ndougou sans avoir besoin d'écrire.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-icon">🗣️</span>
+            <h3>Bilingue Français &amp; Wolof</h3>
+            <p>WALIA comprend les demandes et les chiffres en français comme en wolof, et répond à voix haute.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">📊</span>
+            <h3>Infos utiles du quotidien</h3>
+            <p>Demandez les <strong>prix du marché</strong>, la <strong>météo</strong> des prochains jours, ou des conseils pratiques pour votre activité.</p>
+          </div>
+          <div class="card accent-coral">
+            <span class="card-icon">⚡</span>
+            <h3>Agit pour vous</h3>
+            <p>Vérifie vos <strong>stocks</strong>, liste vos <strong>commandes</strong> en attente et peut même <strong>ajouter un produit à vendre</strong> à la voix !</p>
+          </div>
+        </div>
+        <div class="pills" style="margin-top: 24px;">
+          <span class="pill">« Quel est le prix du thiof ? »</span>
+          <span class="pill">« Ajoute 20 sacs de riz à 12 000 FCFA »</span>
+          <span class="pill">« Météo Saint-Louis »</span>
+          <span class="pill">« Mes commandes à confirmer »</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Assistant vocal WALIA</span>
+        <span>8 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 : PENSÉ POUR LE TERRAIN -->
+    <section class="slide" data-notes="E-Ndougou n'est pas un site pensé pour un bureau : il est conçu pour le terrain. Il s'installe sur téléphone, fonctionne avec faible connexion, propose une carte géographique des vendeurs et s'intègre directement avec WhatsApp.">
+      <div>
+        <span class="eyebrow">8. Adapté aux réalités locales</span>
+        <h2>Pensé pour le téléphone et le terrain</h2>
+        <p class="subtitle">
+          Des outils pratiques qui s'adaptent aux habitudes des vendeurs et des acheteurs au Sénégal.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-icon">📶</span>
+            <h3>Installable &amp; résistant hors-ligne</h3>
+            <p>S'installe directement sur l'écran d'accueil du téléphone (sans passer par un store) et reste consultable même quand le réseau internet coupe.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🗺️</span>
+            <h3>Carte interactive des vendeurs</h3>
+            <p>Visualisez sur la carte les producteurs et mareyeurs autour de Saint-Louis, Guet Ndar, Ross-Béthio, Dagana, Podor, Diama et Gandiol.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">💬</span>
+            <h3>Messagerie intégrée &amp; WhatsApp</h3>
+            <p>Discutez directement dans l'application ou basculez en un clic sur WhatsApp pour finaliser un rendez-vous de retrait.</p>
+          </div>
+          <div class="card accent-dune">
+            <span class="card-icon">🖼️</span>
+            <h3>Affiche de boutique automatique</h3>
+            <p>Chaque vendeur dispose d'un lien unique et d'une belle affiche visuelle de sa boutique à partager en statut WhatsApp ou Facebook.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Outils de terrain</span>
+        <span>9 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 : MODÈLE ÉCONOMIQUE & IMPACT -->
+    <section class="slide" data-notes="Côté économique, le modèle est très simple et juste : ouvrir une boutique est 100 % gratuit. E-Ndougou prend uniquement 3 % de commission quand une vente est réussie. Et l'impact social est direct pour toute la région.">
+      <div>
+        <span class="eyebrow">9. Viabilité &amp; Impact</span>
+        <h2>Un modèle juste, un impact durable</h2>
+        <p class="subtitle">
+          Gagner de l'argent uniquement quand le producteur ou le pêcheur réussit sa vente.
+        </p>
+        <div class="grid-3">
+          <div class="card accent-lagoon">
+            <div class="big-stat">0 FCFA</div>
+            <h3>Inscription &amp; Boutique gratuites</h3>
+            <p>Aucun abonnement mensuel, aucun frais pour publier ses produits : zéro barrière à l'entrée pour les petits producteurs.</p>
+          </div>
+          <div class="card accent-coral">
+            <div class="big-stat">3 %</div>
+            <h3>Commission transparente</h3>
+            <p>Prélevée uniquement lorsque l'acheteur confirme le retrait de sa commande. Si rien n'est vendu, rien n'est payé.</p>
+          </div>
+          <div class="card">
+            <div class="big-stat">100 %</div>
+            <h3>Impact local</h3>
+            <p>Valorisation du « consommer local », réduction du gaspillage alimentaire, autonomisation des femmes et des jeunes de la région.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Modèle économique &amp; Impact</span>
+        <span>10 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 : DÉMONSTRATION & MERCI -->
+    <section class="slide dark" data-notes="Pour conclure, voici les 4 écrans que je vais vous montrer en direct. Merci beaucoup pour votre attention, je suis prête à répondre à vos questions !">
+      <div>
+        <span class="eyebrow">10. Place à la démonstration</span>
+        <h2>Découvrons E-Ndougou en direct !</h2>
+        <p class="subtitle">
+          Ce que nous allons voir ensemble en 3 minutes :
+        </p>
+        <div class="grid-4" style="margin-top: 26px;">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Accueil &amp; Marché</h3>
+            <p>Arrivage du jour (poissons) et filtres par catégorie.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Traçabilité &amp; Carte</h3>
+            <p>Passeport QR Code d'un lot et carte des producteurs.</p>
+          </div>
+          <div class="card">
+            <div class="step-num coral">3</div>
+            <h3>Micro WALIA</h3>
+            <p>Démonstration de l'assistant vocal en Français / Wolof.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">4</div>
+            <h3>Espace Boutique</h3>
+            <p>Gestion des produits, commandes et paiement mobile.</p>
+          </div>
+        </div>
+        <div style="margin-top: 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <p style="font-size: 1.5rem; font-weight: 800; color: #fff;">Merci pour votre attention ! 🙏</p>
+            <p style="color: var(--lagoon-light); font-weight: 600; margin-top: 4px;">Avez-vous des questions ?</p>
+          </div>
+          <div class="pills" style="margin-top: 0;">
+            <span class="pill">📍 Saint-Louis &amp; Ross-Béthio</span>
+            <span class="pill">✉️ contact@e-ndougou.sn</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>E-Ndougou · Le marché des produits du champ et de la pêche</span>
+        <span>11 / 11</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SPEAKER NOTES DRAWER -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <div class="notes-label">📝 Vos notes de présentation (cachées par défaut — touche N)</div>
+    <div id="notesText"></div>
+  </aside>
+
+  <!-- BOTTOM NAVIGATION -->
+  <footer class="bottombar">
+    <span class="hint-keys">Raccourcis : <strong>← / →</strong> changer de diapo · <strong>N</strong> notes · <strong>F</strong> plein écran</span>
+    <div class="nav-btns">
+      <button class="btn-nav" id="btnPrev">← Précédent</button>
+      <span class="slide-counter" id="slideCounter">1 / 11</span>
+      <button class="btn-nav primary" id="btnNext">Suivant →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progressFill = document.getElementById('progressFill');
+    const slideCounter = document.getElementById('slideCounter');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnNotes = document.getElementById('btnNotes');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+
+    let current = 0;
+
+    function render(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      const pct = ((current + 1) / slides.length) * 100;
+      progressFill.style.width = pct + '%';
+      slideCounter.textContent = (current + 1) + ' / ' + slides.length;
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === slides.length - 1;
+      notesText.textContent = slides[current].dataset.notes || '';
+    }
+
+    function toggleNotes() {
+      const visible = notesDrawer.classList.toggle('visible');
+      btnNotes.classList.toggle('active', visible);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    btnPrev.addEventListener('click', () => render(current - 1));
+    btnNext.addEventListener('click', () => render(current + 1));
+    btnNotes.addEventListener('click', toggleNotes);
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        render(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        render(current - 1);
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key === 'Home') {
+        render(0);
+      } else if (e.key === 'End') {
+        render(slides.length - 1);
+      }
+    });
+
+    // Support tactile (swipe gauche/droite)
+    let touchX = 0;
+    document.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(dx) > 50) render(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    render(0);
+  </script>
+</body>
+</html>
